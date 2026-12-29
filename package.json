@@ -1,0 +1,35 @@
+{
+  "name": "browser-feedback",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "株式会社デパート 板鼻",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "icons": "node scripts/make-icons.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/figma-plugin/tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "node scripts/build.mjs --e2e && node tests/e2e.mjs",
+    "package": "node scripts/build.mjs && mkdir -p release && rm -f release/screenreview-*.zip && cd apps/extension/dist && zip -qrX ../../../release/screenreview-chrome.zip . -x '*.DS_Store' && cd ../../figma-plugin && zip -qX ../../release/screenreview-importer.zip manifest.json dist/code.js dist/ui.html dist/LICENSES.txt",
+    "store:assets": "node scripts/build.mjs --e2e && node scripts/make-store-assets.mjs",
+    "test:plugin-ui": "node scripts/build.mjs && node tests/plugin-ui.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

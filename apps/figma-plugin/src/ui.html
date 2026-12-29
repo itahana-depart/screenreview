@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 16px; font: 12px/1.6 Inter, "Hiragino Sans", sans-serif; color: var(--figma-color-text); background: var(--figma-color-bg); }
+      #drop { display: grid; place-content: center; gap: 4px; height: 200px; padding: 16px; text-align: center; border: 1.5px dashed var(--figma-color-border-strong, #888); border-radius: 8px; cursor: pointer; }
+      #drop strong { font-size: 13px; }
+      #drop span { color: var(--figma-color-text-secondary); }
+      #drop.over, #drop:hover { border-color: var(--figma-color-border-selected, #0d99ff); background: var(--figma-color-bg-secondary); }
+      #drop:focus-within { outline: 2px solid var(--figma-color-border-selected, #0d99ff); outline-offset: 2px; }
+      #file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .option { display: flex; gap: 8px; align-items: center; margin: 16px 0 8px; }
+      #status { margin: 0; overflow-wrap: anywhere; }
+      #status[data-state="ok"] { color: var(--figma-color-text-success, #14873e); }
+      #status[data-state="error"] { color: var(--figma-color-text-danger, #c4261d); }
+    </style>
+  </head>
+  <body>
+    <label id="drop">
+      <strong>Figma用ファイルをここにドロップ</strong>
+      <span>またはクリックして選択（.zip）</span>
+      <input id="file" type="file" accept=".zip,application/zip" />
+    </label>
+    <label class="option"><input id="annotations" type="checkbox" checked /> Figmaのアノテーションも付ける</label>
+    <p id="status" role="status" data-state="idle"></p>
+    <script>/*__UI_JS__*/</script>
+  </body>
+</html>
